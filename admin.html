@@ -1,70 +1,322 @@
 <!doctype html>
 <html lang="bn">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#201b18"><title>Border To Door | Admin</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#241c1b">
+<title>Border To Door | Admin Dashboard</title>
 <style>
-:root{--ink:#201b18;--muted:#746c65;--cream:#f7f3ed;--paper:#fffdfa;--wine:#6b1830;--line:#e8e0d7}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.55 system-ui,"Noto Sans Bengali",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.wrap{width:min(1050px,94%);margin:auto}.top{background:var(--ink);color:white;padding:14px 0}.brand{font-weight:850;font-size:19px}.brand small{display:block;font-size:9px;letter-spacing:.18em;color:#d1c1b3}.main{padding:25px 0 55px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:20px;margin-bottom:17px}.login{max-width:440px;margin:45px auto}.btn{border:0;border-radius:5px;background:var(--wine);color:white;padding:11px 16px;font-weight:750}.btn.alt{background:#eee6de;color:var(--wine)}.btn.del{background:#a52a2a}.hidden{display:none!important}.muted{font-size:13px;color:var(--muted)}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:13px;font-weight:750}.field input,.field textarea,.field select{width:100%;padding:11px;border:1px solid #d9cec3;border-radius:5px;background:white}.field textarea{min-height:85px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 13px}.tabs{display:flex;gap:8px;margin:17px 0;flex-wrap:wrap}.tab{border:0;border-radius:25px;background:#eee6de;color:var(--wine);padding:10px 16px;font-weight:750}.tab.active{background:var(--wine);color:white}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.notice{padding:11px 13px;background:#f3ece4;border-radius:6px;margin:12px 0;font-size:13px}.notice.error{background:#fae8e6;color:#842323}.notice.success{background:#e7f3eb;color:#205d3d}.check{display:flex;gap:8px;align-items:center;margin:12px 0;font-size:13px}.list{display:grid;gap:9px}.item{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid var(--line);border-radius:7px;background:white}.thumb{width:58px;height:58px;object-fit:cover;background:#eee6de;border-radius:5px;flex:none}.info{flex:1;min-width:0}.info strong{display:block;overflow-wrap:anywhere}.actions{display:flex;gap:6px}.small{padding:7px 10px;font-size:12px}.empty{text-align:center;color:var(--muted);padding:22px}.title{font:500 28px Georgia,serif;margin:0 0 8px}.foot{text-align:center;color:var(--muted);font-size:11px;padding:20px}
-@media(max-width:600px){.grid{grid-template-columns:1fr}.panel{padding:15px}.item{align-items:flex-start}.thumb{width:48px;height:48px}.actions{flex-direction:column}.main{padding-top:15px}}
+:root{--ink:#241c1b;--muted:#786e68;--cream:#f6f1eb;--paper:#fffdfa;--wine:#6b1830;--wine2:#8a2944;--gold:#b58a4b;--line:#e8dfd6;--green:#26734d;--red:#b42332;--shadow:0 12px 35px rgba(36,28,27,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.top{background:var(--ink);color:white;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:800;letter-spacing:.2px}.brand small{display:block;color:#d7c8b8;font-size:11px;font-weight:500;letter-spacing:1.6px;margin-top:3px}
+.top-right{display:flex;align-items:center;gap:10px}.pill{border:1px solid #6d625b;color:#eee2d7;border-radius:30px;padding:7px 11px;font-size:12px}
+.wrap{max-width:1120px;margin:26px auto;padding:0 16px 50px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:22px}
+.login-wrap{max-width:440px;margin:7vh auto}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--gold);font-weight:800;text-transform:uppercase}
+h1,h2,h3,p{margin-top:0}h1{font-size:26px;margin:8px 0}h2{font-size:20px;margin-bottom:8px}h3{font-size:16px}
+.sub{color:var(--muted);font-size:14px;line-height:1.6}
+.field{margin:14px 0}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
+input,textarea,select{width:100%;border:1px solid #ddd2c8;background:#fff;border-radius:10px;padding:12px 13px;color:var(--ink);outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--wine);box-shadow:0 0 0 3px #6b183014}
+textarea{min-height:95px;resize:vertical}
+.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:750;background:var(--wine);color:#fff}
+.btn:hover{background:var(--wine2)}.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn.secondary{background:#eee6df;color:var(--ink)}.btn.danger{background:#fff0f0;color:var(--red);border:1px solid #f2d2d2}
+.btn.small{padding:8px 11px;font-size:12px}.btn.full{width:100%}
+.msg{font-size:13px;margin-top:12px;line-height:1.5}.msg.error{color:var(--red)}.msg.ok{color:var(--green)}
+.hidden{display:none!important}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.nav button{border:1px solid var(--line);background:#fff;border-radius:30px;padding:9px 15px;font-weight:700;color:var(--muted)}
+.nav button.active{background:var(--wine);color:#fff;border-color:var(--wine)}
+.headrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.stat{background:#fbf7f2;border:1px solid var(--line);border-radius:14px;padding:15px}
+.stat b{font-size:24px;display:block}.stat span{font-size:12px;color:var(--muted)}
+.item{display:flex;gap:13px;padding:13px 0;border-top:1px solid var(--line);align-items:center}
+.thumb{width:68px;height:68px;border-radius:11px;object-fit:cover;background:#eee;flex:none}
+.item-main{min-width:0;flex:1}.item-main b{display:block;overflow-wrap:anywhere}.item-main small{color:var(--muted);display:block;margin-top:4px}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.form-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.checkline{display:flex;align-items:center;gap:9px;font-size:13px;margin:12px 0}.checkline input{width:auto}
+.note{background:#f8f0e8;border:1px solid #ead8c5;padding:12px;border-radius:11px;font-size:12px;color:#655449;line-height:1.55}
+.preview{width:100%;max-height:190px;object-fit:contain;background:#f5f1ed;border-radius:12px;margin-top:8px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:12px}.toolbar input{flex:1;min-width:170px}
+.empty{text-align:center;color:var(--muted);padding:28px 10px}
+.loading{opacity:.7;pointer-events:none}
+footer{text-align:center;color:#93877e;font-size:11px;padding:25px}
+@media(max-width:700px){.wrap{margin:16px auto}.panel{padding:17px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr);gap:7px}.stat{padding:11px 9px}.stat b{font-size:20px}.stat span{font-size:10px}.headrow{align-items:flex-start;flex-direction:column}.item{align-items:flex-start}.actions{justify-content:flex-end}.top{padding:15px}.pill{font-size:10px}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap row"><div class="brand">বর্ডার টু ডোর <small>BORDER TO DOOR · ADMIN</small></div><button id="logout" class="btn alt hidden">Logout</button></div></header>
-<main class="wrap main">
-<section id="loginBox" class="panel login"><h1>Admin Login</h1><p class="muted">আপনার Admin ইমেইল ও পাসওয়ার্ড দিয়ে প্রবেশ করুন।</p>
-<form id="loginForm"><div class="field"><label>Email</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label>Password</label><input id="password" type="password" autocomplete="current-password" required></div><button class="btn">Login</button><div id="loginMsg" class="notice hidden"></div></form></section>
-<section id="app" class="hidden">
-<div class="panel"><div class="row"><div><div class="muted">BORDER TO DOOR</div><h1 style="margin:0">Admin Dashboard</h1><div id="userEmail" class="muted"></div></div><span class="muted">Private admin area</span></div><div id="msg" class="notice hidden"></div>
-<div class="tabs"><button class="tab active" data-tab="products">Products</button><button class="tab" data-tab="categories">Categories</button></div></div>
-<section id="productsTab">
-<div class="panel"><div class="row"><div><h2 class="title">পণ্য যোগ / পরিবর্তন</h2><p class="muted">পণ্যের ছবি, নাম, দাম, SKU ও বিবরণ দিন।</p></div><button id="newProduct" type="button" class="btn alt">নতুন পণ্য</button></div>
-<form id="productForm"><input id="pid" type="hidden"><div class="grid">
-<div class="field"><label>পণ্যের নাম *</label><input id="pname" required maxlength="180"></div>
-<div class="field"><label>ক্যাটাগরি *</label><select id="pcat" required><option value="">ক্যাটাগরি নির্বাচন করুন</option></select></div>
-<div class="field"><label>SKU</label><input id="psku" maxlength="80" placeholder="B2D-BEA-001"></div>
-<div class="field"><label>দাম (৳) *</label><input id="pprice" type="number" min="0" step=".01" required></div>
-<div class="field"><label>আগের দাম (৳)</label><input id="pold" type="number" min="0" step=".01"></div>
-<div class="field"><label>Availability</label><select id="pstatus"><option value="pre-order">Pre-booking</option><option value="in-stock">In stock</option><option value="out-of-stock">Out of stock</option></select></div>
-<div class="field"><label>পণ্যের ছবি (JPG/PNG/WEBP, সর্বোচ্চ 5MB)</label><input id="pfile" type="file" accept="image/jpeg,image/png,image/webp"><span id="pimagehint" class="muted">নতুন ছবি না দিলে আগের ছবি থাকবে।</span></div>
-<div class="field"><label>Display order</label><input id="psort" type="number" value="0"></div></div>
-<div class="field"><label>বিবরণ</label><textarea id="pdesc"></textarea></div><label class="check"><input id="pactive" type="checkbox" checked> ওয়েবসাইটে দেখান (Active)</label><button id="saveProduct" class="btn">পণ্য সংরক্ষণ করুন</button></form></div>
-<div class="panel"><div class="row"><h2 class="title">পণ্যের তালিকা</h2><input id="psearch" placeholder="পণ্য খুঁজুন..." style="padding:9px;border:1px solid var(--line);border-radius:5px"></div><div id="productList" class="list"><div class="empty">লোড হচ্ছে...</div></div></div>
-</section>
-<section id="categoriesTab" class="hidden">
-<div class="panel"><h2 class="title">ক্যাটাগরি যোগ / পরিবর্তন</h2><form id="categoryForm"><input id="cid" type="hidden"><div class="grid">
-<div class="field"><label>ক্যাটাগরির নাম *</label><input id="cname" required maxlength="100"></div>
-<div class="field"><label>Display order</label><input id="csort" type="number" value="0"></div>
-<div class="field"><label>ক্যাটাগরির ছবি (ঐচ্ছিক)</label><input id="cfile" type="file" accept="image/jpeg,image/png,image/webp"></div></div>
-<div class="field"><label>বিবরণ</label><textarea id="cdesc"></textarea></div><label class="check"><input id="cactive" type="checkbox" checked> ওয়েবসাইটে দেখান (Active)</label><button id="saveCategory" class="btn">ক্যাটাগরি সংরক্ষণ করুন</button> <button id="newCategory" type="button" class="btn alt">নতুন ক্যাটাগরি</button></form></div>
-<div class="panel"><h2 class="title">ক্যাটাগরির তালিকা</h2><div id="categoryList" class="list"><div class="empty">লোড হচ্ছে...</div></div></div>
-</section></section></main>
-<div class="foot">Border To Door · Admin Dashboard · লগইন তথ্য গোপন রাখুন।</div>
+<header class="top">
+  <div class="brand">বর্ডার টু ডোর <small>BORDER TO DOOR · ADMIN</small></div>
+  <div class="top-right"><span id="userBadge" class="pill hidden"></span><button id="logoutBtn" class="btn secondary small hidden" type="button">Logout</button></div>
+</header>
+
+<main class="wrap">
+  <section id="loginView" class="login-wrap panel">
+    <div class="eyebrow">Private access</div>
+    <h1>Admin Login</h1>
+    <p class="sub">আপনার অনুমোদিত Admin Email ও Password দিয়ে প্রবেশ করুন।</p>
+    <form id="loginForm">
+      <div class="field"><label for="email">Email Address</label><input id="email" type="email" autocomplete="username" required placeholder="আপনার Supabase email"></div>
+      <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required placeholder="আপনার password"></div>
+      <button id="loginBtn" class="btn full" type="submit">Login to Dashboard</button>
+      <div id="loginMsg" class="msg" role="status"></div>
+    </form>
+  </section>
+
+  <section id="dashboardView" class="hidden">
+    <div class="headrow">
+      <div><div class="eyebrow">Management panel</div><h1>Admin Dashboard</h1><p class="sub">পণ্য ও ক্যাটাগরি এখান থেকে পরিচালনা করুন।</p></div>
+      <span class="pill" style="background:#fff;color:#6b1830;border-color:#e8dfd6">Border To Door</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="productCount">0</b><span>মোট পণ্য</span></div>
+      <div class="stat"><b id="categoryCount">0</b><span>ক্যাটাগরি</span></div>
+      <div class="stat"><b id="activeCount">0</b><span>সক্রিয় পণ্য</span></div>
+    </div>
+    <nav class="nav">
+      <button type="button" class="active" data-tab="productsTab">পণ্যসমূহ</button>
+      <button type="button" data-tab="productFormTab">+ পণ্য যোগ</button>
+      <button type="button" data-tab="categoriesTab">ক্যাটাগরি</button>
+      <button type="button" data-tab="categoryFormTab">+ ক্যাটাগরি যোগ</button>
+    </nav>
+
+    <section id="productsTab" class="panel tab">
+      <div class="headrow"><div><h2>পণ্য তালিকা</h2><p class="sub">পণ্য খুঁজুন, পরিবর্তন করুন অথবা মুছে ফেলুন।</p></div><button class="btn small" type="button" id="newProductBtn">+ নতুন পণ্য</button></div>
+      <div class="toolbar"><input id="productSearch" placeholder="পণ্যের নাম বা SKU দিয়ে খুঁজুন"><select id="categoryFilter" style="max-width:210px"><option value="">সব ক্যাটাগরি</option></select></div>
+      <div id="productList"><div class="empty">লোড হচ্ছে...</div></div>
+    </section>
+
+    <section id="productFormTab" class="panel tab hidden">
+      <div class="headrow"><div><h2 id="productFormTitle">নতুন পণ্য যোগ করুন</h2><p class="sub">পণ্যের তথ্য পূরণ করে Save করুন।</p></div></div>
+      <form id="productForm">
+        <input id="productId" type="hidden">
+        <div class="grid">
+          <div class="field"><label for="pName">পণ্যের নাম *</label><input id="pName" required maxlength="180" placeholder="যেমন: CeraVe Moisturizing Cream"></div>
+          <div class="field"><label for="pCategory">ক্যাটাগরি *</label><select id="pCategory" required><option value="">ক্যাটাগরি নির্বাচন করুন</option></select></div>
+          <div class="field"><label for="pSku">SKU / Product Code</label><input id="pSku" maxlength="60" placeholder="যেমন: B2D001"></div>
+          <div class="field"><label for="pPrice">বর্তমান দাম (৳) *</label><input id="pPrice" type="number" min="0" step="0.01" required placeholder="0"></div>
+          <div class="field"><label for="pOldPrice">আগের দাম (৳), থাকলে</label><input id="pOldPrice" type="number" min="0" step="0.01" placeholder="ঐচ্ছিক"></div>
+          <div class="field"><label for="pStatus">পণ্যের অবস্থা</label><select id="pStatus"><option value="pre_order">Pre-booking</option><option value="in_stock">In Stock</option><option value="out_of_stock">Out of Stock</option></select></div>
+          <div class="field"><label for="pSort">ক্রম (Sort Order)</label><input id="pSort" type="number" step="1" value="0"></div>
+          <div class="field"><label for="pImage">পণ্যের ছবি (JPG/PNG/WEBP, সর্বোচ্চ ৫ MB)</label><input id="pImage" type="file" accept="image/jpeg,image/png,image/webp"><input id="pImageUrl" type="hidden"><img id="imagePreview" class="preview hidden" alt="ছবির প্রিভিউ"></div>
+        </div>
+        <div class="field"><label for="pDescription">পণ্যের বিবরণ</label><textarea id="pDescription" placeholder="পণ্যের বিস্তারিত লিখুন..."></textarea></div>
+        <label class="checkline"><input id="pActive" type="checkbox" checked> ওয়েবসাইটে পণ্যটি দেখান (Active)</label>
+        <div class="form-actions"><button id="saveProductBtn" class="btn" type="submit">পণ্য Save করুন</button><button id="cancelProductBtn" class="btn secondary" type="button">বাতিল</button></div>
+        <div id="productMsg" class="msg" role="status"></div>
+      </form>
+    </section>
+
+    <section id="categoriesTab" class="panel tab hidden">
+      <div class="headrow"><div><h2>ক্যাটাগরি তালিকা</h2><p class="sub">ক্যাটাগরি সক্রিয়/নিষ্ক্রিয় বা পরিবর্তন করুন।</p></div><button class="btn small" type="button" id="newCategoryBtn">+ নতুন ক্যাটাগরি</button></div>
+      <div id="categoryList"><div class="empty">লোড হচ্ছে...</div></div>
+    </section>
+
+    <section id="categoryFormTab" class="panel tab hidden">
+      <h2 id="categoryFormTitle">নতুন ক্যাটাগরি যোগ করুন</h2>
+      <form id="categoryForm">
+        <input id="categoryId" type="hidden">
+        <div class="field"><label for="cName">ক্যাটাগরির নাম *</label><input id="cName" required maxlength="100" placeholder="যেমন: Beauty & Cosmetics"></div>
+        <div class="field"><label for="cDescription">বিবরণ</label><textarea id="cDescription" placeholder="ক্যাটাগরির সংক্ষিপ্ত বিবরণ"></textarea></div>
+        <div class="field"><label for="cImage">ক্যাটাগরি ছবির URL (ঐচ্ছিক)</label><input id="cImage" type="url" placeholder="https://..."></div>
+        <div class="field"><label for="cSort">ক্রম (Sort Order)</label><input id="cSort" type="number" value="0"></div>
+        <label class="checkline"><input id="cActive" type="checkbox" checked> ওয়েবসাইটে ক্যাটাগরিটি দেখান (Active)</label>
+        <div class="form-actions"><button id="saveCategoryBtn" class="btn" type="submit">ক্যাটাগরি Save করুন</button><button id="cancelCategoryBtn" class="btn secondary" type="button">বাতিল</button></div>
+        <div id="categoryMsg" class="msg" role="status"></div>
+      </form>
+    </section>
+  </section>
+</main>
+<footer>Border To Door · Private Admin Dashboard</footer>
+
+<!-- দুইটি আলাদা CDN script রাখা হয়েছে; একটি কাজ না করলে পরেরটি চেষ্টা হবে। -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script><script src="https://unpkg.com/@supabase/supabase-js@2"></script>
-const URL='https://gbsjsgqpjezcpxnjdkbv.supabase.co';
-const KEY='sb_publishable_mfNiLWUkJERKNTrcypDlpw_gyzEhBKO';
-const db=window.supabase.createClient(URL,KEY), bucket='product-images';
-const $=id=>document.getElementById(id);let cats=[],prods=[];
-function msg(id,t,type){$(id).textContent=t;$(id).className='notice'+(type?' '+type:'')}
-function slug(s){return s.toLowerCase().trim().replace(/[^a-z0-9\\s-]/g,'').replace(/\\s+/g,'-').replace(/-+/g,'-')||'item'}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-async function imageUpload(file,folder){if(!file)return null;if(file.size>5*1024*1024)throw Error('ছবির সাইজ 5MB-এর বেশি।');if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error('শুধু JPG, PNG বা WEBP ছবি দিন।');let ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg',path=folder+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.'+ext;let {error}=await db.storage.from(bucket).upload(path,file,{contentType:file.type,cacheControl:'3600'});if(error)throw error;return db.storage.from(bucket).getPublicUrl(path).data.publicUrl}
-async function adminCheck(session){let {data,error}=await db.from('admin_users').select('user_id').eq('user_id',session.user.id).maybeSingle();if(error)throw error;if(!data)throw Error('এই ইমেইলে Admin অনুমতি নেই।');$('loginBox').classList.add('hidden');$('app').classList.remove('hidden');$('logout').classList.remove('hidden');$('userEmail').textContent=session.user.email||'Admin';await refresh()}
-async function refresh(){await Promise.all([loadCats(),loadProds()])}
-async function loadCats(){let {data,error}=await db.from('categories').select('*').order('sort_order').order('name');if(error)throw error;cats=data||[];renderCats();$('pcat').innerHTML='<option value="">ক্যাটাগরি নির্বাচন করুন</option>'+cats.filter(x=>x.is_active).map(x=>'<option value="'+x.id+'">'+esc(x.name)+'</option>').join('')}
-async function loadProds(){let {data,error}=await db.from('products').select('*, categories(name)').order('sort_order').order('created_at',{ascending:false});if(error)throw error;prods=data||[];renderProds()}
-function renderCats(){$('categoryList').innerHTML=cats.length?cats.map(c=>'<div class="item">'+(c.image_url?'<img class="thumb" src="'+esc(c.image_url)+'">':'<div class="thumb"></div>')+'<div class="info"><strong>'+esc(c.name)+'</strong><span class="muted">'+(c.is_active?'Active':'Hidden')+' · Order '+(c.sort_order||0)+'</span></div><div class="actions"><button class="btn alt small" data-editcat="'+c.id+'">Edit</button><button class="btn del small" data-delcat="'+c.id+'">Delete</button></div></div>').join(''):'<div class="empty">কোনো ক্যাটাগরি নেই।</div>'}
-function renderProds(){let q=$('psearch').value.toLowerCase(),a=prods.filter(p=>(p.name||'').toLowerCase().includes(q)||(p.sku||'').toLowerCase().includes(q));$('productList').innerHTML=a.length?a.map(p=>'<div class="item">'+(p.image_url?'<img class="thumb" src="'+esc(p.image_url)+'">':'<div class="thumb"></div>')+'<div class="info"><strong>'+esc(p.name)+'</strong><span class="muted">৳ '+Number(p.price||0).toLocaleString('en-BD')+' · '+esc(p.categories?.name||'ক্যাটাগরি নেই')+' · '+esc(p.sku||'SKU নেই')+'</span><span class="muted">'+(p.is_active?'Active':'Hidden')+' · '+esc(p.stock_status||'')+'</span></div><div class="actions"><button class="btn alt small" data-editprod="'+p.id+'">Edit</button><button class="btn del small" data-delprod="'+p.id+'">Delete</button></div></div>').join(''):'<div class="empty">কোনো পণ্য পাওয়া যায়নি।</div>'}
-function resetP(){$('productForm').reset();$('pid').value='';$('pactive').checked=true;$('psort').value=0;$('pimagehint').textContent='নতুন ছবি না দিলে আগের ছবি থাকবে।';$('saveProduct').textContent='পণ্য সংরক্ষণ করুন'}
-function resetC(){$('categoryForm').reset();$('cid').value='';$('cactive').checked=true;$('csort').value=0;$('saveCategory').textContent='ক্যাটাগরি সংরক্ষণ করুন'}
-$('loginForm').onsubmit=async e=>{e.preventDefault();try{let {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;await adminCheck(data.session)}catch(x){msg('loginMsg',x.message,'error')}};
-$('logout').onclick=async()=>{await db.auth.signOut();location.reload()};
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));$('productsTab').classList.toggle('hidden',b.dataset.tab!=='products');$('categoriesTab').classList.toggle('hidden',b.dataset.tab!=='categories')});
-$('newProduct').onclick=resetP;$('newCategory').onclick=resetC;$('psearch').oninput=renderProds;
-$('productForm').onsubmit=async e=>{e.preventDefault();let b=$('saveProduct');b.disabled=true;try{let id=$('pid').value,old=prods.find(p=>p.id===id),image_url=old?.image_url||null;if($('pfile').files[0])image_url=await imageUpload($('pfile').files[0],'products');let n=$('pname').value.trim(),row={name:n,slug:slug(n),category_id:$('pcat').value,sku:$('psku').value.trim()||null,description:$('pdesc').value.trim()||null,price:Number($('pprice').value),old_price:$('pold').value?Number($('pold').value):null,image_url,stock_status:$('pstatus').value,is_active:$('pactive').checked,sort_order:Number($('psort').value||0)};let r=id?await db.from('products').update(row).eq('id',id):await db.from('products').insert(row);if(r.error)throw r.error;msg('msg',id?'পণ্য আপডেট হয়েছে।':'নতুন পণ্য যোগ হয়েছে।','success');resetP();await loadProds()}catch(x){msg('msg',x.message,'error')}finally{b.disabled=false}};
-$('categoryForm').onsubmit=async e=>{e.preventDefault();let b=$('saveCategory');b.disabled=true;try{let id=$('cid').value,old=cats.find(c=>c.id===id),image_url=old?.image_url||null;if($('cfile').files[0])image_url=await imageUpload($('cfile').files[0],'categories');let n=$('cname').value.trim(),row={name:n,slug:slug(n),description:$('cdesc').value.trim()||null,image_url,is_active:$('cactive').checked,sort_order:Number($('csort').value||0)};let r=id?await db.from('categories').update(row).eq('id',id):await db.from('categories').insert(row);if(r.error)throw r.error;msg('msg',id?'ক্যাটাগরি আপডেট হয়েছে।':'নতুন ক্যাটাগরি যোগ হয়েছে।','success');resetC();await loadCats()}catch(x){msg('msg',x.message,'error')}finally{b.disabled=false}};
-$('productList').onclick=async e=>{let edit=e.target.closest('[data-editprod]')?.dataset.editprod,del=e.target.closest('[data-delprod]')?.dataset.delprod;if(edit){let p=prods.find(x=>x.id===edit);$('pid').value=p.id;$('pname').value=p.name||'';$('pcat').value=p.category_id||'';$('psku').value=p.sku||'';$('pprice').value=p.price??'';$('pold').value=p.old_price??'';$('pstatus').value=p.stock_status||'pre-order';$('psort').value=p.sort_order||0;$('pdesc').value=p.description||'';$('pactive').checked=!!p.is_active;$('pimagehint').textContent=p.image_url?'বর্তমান ছবি আছে; নতুন ছবি দিলে বদলাবে।':'ছবি নেই।';$('saveProduct').textContent='পরিবর্তন সংরক্ষণ করুন';window.scrollTo({top:0,behavior:'smooth'})}if(del&&confirm('এই পণ্যটি মুছে ফেলবেন?')){let {error}=await db.from('products').delete().eq('id',del);if(error)msg('msg',error.message,'error');else{msg('msg','পণ্য মুছে ফেলা হয়েছে।','success');await loadProds()}}};
-$('categoryList').onclick=async e=>{let edit=e.target.closest('[data-editcat]')?.dataset.editcat,del=e.target.closest('[data-delcat]')?.dataset.delcat;if(edit){let c=cats.find(x=>x.id===edit);$('cid').value=c.id;$('cname').value=c.name||'';$('cdesc').value=c.description||'';$('csort').value=c.sort_order||0;$('cactive').checked=!!c.is_active;$('saveCategory').textContent='পরিবর্তন সংরক্ষণ করুন';window.scrollTo({top:0,behavior:'smooth'})}if(del&&confirm('এই ক্যাটাগরি মুছে ফেলবেন? যুক্ত পণ্য থাকলে ডিলিট আটকে যেতে পারে।')){let {error}=await db.from('categories').delete().eq('id',del);if(error)msg('msg',error.message,'error');else{msg('msg','ক্যাটাগরি মুছে ফেলা হয়েছে।','success');await refresh()}}};
-db.auth.getSession().then(async({data})=>{if(data.session)try{await adminCheck(data.session)}catch(x){await db.auth.signOut();msg('loginMsg',x.message,'error')}});
-</script></body></html>
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+'use strict';
+const SUPABASE_URL='https://gbsjsgqpjezcpxnjdkbv.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_mfNiLWUkJERKNTrcypDlpw_gyzEhBKO';
+const BUCKET='product-images';
+const $=id=>document.getElementById(id);
+let db=null, currentUser=null, products=[], categories=[];
+
+function message(id,text,type=''){const el=$(id);if(el){el.textContent=text;el.className='msg '+type;}}
+function show(view){$('loginView').classList.toggle('hidden',view!=='login');$('dashboardView').classList.toggle('hidden',view!=='dashboard');}
+function safe(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function slugify(s){const base=String(s||'item').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,45);return (base||'item')+'-'+Math.random().toString(36).slice(2,7);}
+function money(v){return Number(v||0).toLocaleString('en-BD',{maximumFractionDigits:2});}
+function statusLabel(s){return ({pre_order:'Pre-booking',in_stock:'In Stock',out_of_stock:'Out of Stock'})[s]||s||'Pre-booking';}
+function setBusy(btn,busy,label){if(!btn)return;btn.disabled=busy;if(busy){btn.dataset.old=btn.textContent;btn.textContent=label||'অপেক্ষা করুন...';}else if(btn.dataset.old){btn.textContent=btn.dataset.old;delete btn.dataset.old;}}
+function switchTab(tab){document.querySelectorAll('.tab').forEach(x=>x.classList.add('hidden'));$(tab).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));}
+function init(){
+  if(!window.supabase||!window.supabase.createClient){message('loginMsg','Supabase লাইব্রেরি লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করে পেজ Reload করুন।','error');return;}
+  db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+  $('loginForm').addEventListener('submit',login);
+  $('logoutBtn').addEventListener('click',logout);
+  document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
+  $('newProductBtn').addEventListener('click',()=>resetProductForm(true));
+  $('newCategoryBtn').addEventListener('click',()=>resetCategoryForm(true));
+  $('cancelProductBtn').addEventListener('click',()=>{resetProductForm();switchTab('productsTab');});
+  $('cancelCategoryBtn').addEventListener('click',()=>{resetCategoryForm();switchTab('categoriesTab');});
+  $('productForm').addEventListener('submit',saveProduct);
+  $('categoryForm').addEventListener('submit',saveCategory);
+  $('productSearch').addEventListener('input',renderProducts);
+  $('categoryFilter').addEventListener('change',renderProducts);
+  $('pImage').addEventListener('change',previewImage);
+  restoreSession();
+}
+async function login(e){
+  e.preventDefault();message('loginMsg','');
+  const btn=$('loginBtn');setBusy(btn,true,'Login হচ্ছে...');
+  try{
+    const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
+    if(error)throw error;
+    await verifyAdmin(data.user);
+  }catch(err){message('loginMsg',friendlyError(err),'error');}
+  finally{setBusy(btn,false);}
+}
+async function restoreSession(){
+  try{
+    const {data,error}=await db.auth.getSession();if(error)throw error;
+    if(data.session?.user)await verifyAdmin(data.session.user);
+  }catch(err){message('loginMsg',friendlyError(err),'error');}
+}
+async function verifyAdmin(user){
+  if(!user)throw new Error('লগইন তথ্য পাওয়া যায়নি। আবার Login করুন।');
+  const {data,error}=await db.from('admin_users').select('user_id').eq('user_id',user.id).maybeSingle();
+  if(error)throw new Error('Admin permission যাচাই করা যায়নি: '+error.message);
+  if(!data){await db.auth.signOut();throw new Error('এই Email-এ Admin permission নেই। Supabase admin_users টেবিলে User ID যোগ করতে হবে।');}
+  currentUser=user;
+  $('userBadge').textContent=user.email||'Admin';$('userBadge').classList.remove('hidden');$('logoutBtn').classList.remove('hidden');
+  show('dashboard');await loadAll();
+}
+async function logout(){try{await db.auth.signOut();}finally{currentUser=null;show('login');$('userBadge').classList.add('hidden');$('logoutBtn').classList.add('hidden');message('loginMsg','আপনি Logout করেছেন।','ok');}}
+async function loadAll(){
+  $('productList').innerHTML='<div class="empty">পণ্য লোড হচ্ছে...</div>';
+  $('categoryList').innerHTML='<div class="empty">ক্যাটাগরি লোড হচ্ছে...</div>';
+  const [cr,pr]=await Promise.all([
+    db.from('categories').select('*').order('sort_order',{ascending:true}).order('created_at',{ascending:false}),
+    db.from('products').select('*').order('sort_order',{ascending:true}).order('created_at',{ascending:false})
+  ]);
+  if(cr.error)throw cr.error;if(pr.error)throw pr.error;
+  categories=cr.data||[];products=pr.data||[];
+  renderCategories();renderProducts();fillCategoryOptions();updateStats();
+}
+function updateStats(){$('productCount').textContent=products.length;$('categoryCount').textContent=categories.length;$('activeCount').textContent=products.filter(p=>p.is_active).length;}
+function fillCategoryOptions(){
+  const opts=categories.map(c=>`<option value="${safe(c.id)}">${safe(c.name)}</option>`).join('');
+  $('pCategory').innerHTML='<option value="">ক্যাটাগরি নির্বাচন করুন</option>'+opts;
+  const selected=$('categoryFilter').value;
+  $('categoryFilter').innerHTML='<option value="">সব ক্যাটাগরি</option>'+opts;
+  $('categoryFilter').value=selected;
+}
+function renderProducts(){
+  const q=$('productSearch').value.trim().toLowerCase(),cat=$('categoryFilter').value;
+  const list=products.filter(p=>(!cat||p.category_id===cat)&&(!q||String(p.name||'').toLowerCase().includes(q)||String(p.sku||'').toLowerCase().includes(q)));
+  if(!list.length){$('productList').innerHTML='<div class="empty">কোনো পণ্য পাওয়া যায়নি।</div>';return;}
+  $('productList').innerHTML=list.map(p=>{
+    const c=categories.find(x=>x.id===p.category_id);
+    const img=p.image_url?`<img class="thumb" src="${safe(p.image_url)}" alt="" onerror="this.style.visibility='hidden'">`:'<div class="thumb"></div>';
+    return `<div class="item">${img}<div class="item-main"><b>${safe(p.name)}</b><small>${safe(c?.name||'ক্যাটাগরি নেই')} · SKU: ${safe(p.sku||'—')}</small><small>৳${money(p.price)} · ${safe(statusLabel(p.stock_status))} · ${p.is_active?'Active':'Hidden'}</small></div><div class="actions"><button class="btn secondary small" type="button" data-edit-product="${safe(p.id)}">Edit</button><button class="btn danger small" type="button" data-delete-product="${safe(p.id)}">Delete</button></div></div>`;
+  }).join('');
+  $('productList').querySelectorAll('[data-edit-product]').forEach(b=>b.addEventListener('click',()=>editProduct(b.dataset.editProduct)));
+  $('productList').querySelectorAll('[data-delete-product]').forEach(b=>b.addEventListener('click',()=>deleteProduct(b.dataset.deleteProduct)));
+}
+function renderCategories(){
+  if(!categories.length){$('categoryList').innerHTML='<div class="empty">এখনো কোনো ক্যাটাগরি নেই।</div>';return;}
+  $('categoryList').innerHTML=categories.map(c=>`<div class="item"><div class="item-main"><b>${safe(c.name)}</b><small>${safe(c.description||'বিবরণ নেই')} · ${c.is_active?'Active':'Hidden'} · ক্রম ${Number(c.sort_order||0)}</small></div><div class="actions"><button class="btn secondary small" type="button" data-edit-category="${safe(c.id)}">Edit</button><button class="btn danger small" type="button" data-delete-category="${safe(c.id)}">Delete</button></div></div>`).join('');
+  $('categoryList').querySelectorAll('[data-edit-category]').forEach(b=>b.addEventListener('click',()=>editCategory(b.dataset.editCategory)));
+  $('categoryList').querySelectorAll('[data-delete-category]').forEach(b=>b.addEventListener('click',()=>deleteCategory(b.dataset.deleteCategory)));
+}
+function resetProductForm(open=false){
+  $('productForm').reset();$('productId').value='';$('pImageUrl').value='';$('pSort').value='0';$('pActive').checked=true;$('productFormTitle').textContent='নতুন পণ্য যোগ করুন';$('saveProductBtn').textContent='পণ্য Save করুন';$('imagePreview').classList.add('hidden');message('productMsg','');if(open)switchTab('productFormTab');
+}
+function editProduct(id){
+  const p=products.find(x=>x.id===id);if(!p)return;resetProductForm(true);
+  $('productFormTitle').textContent='পণ্য পরিবর্তন করুন';$('saveProductBtn').textContent='পরিবর্তন Save করুন';
+  $('productId').value=p.id;$('pName').value=p.name||'';$('pCategory').value=p.category_id||'';$('pSku').value=p.sku||'';
+  $('pPrice').value=p.price??'';$('pOldPrice').value=p.old_price??'';$('pStatus').value=p.stock_status||'pre_order';
+  $('pSort').value=p.sort_order??0;$('pDescription').value=p.description||'';$('pActive').checked=!!p.is_active;$('pImageUrl').value=p.image_url||'';
+  if(p.image_url){$('imagePreview').src=p.image_url;$('imagePreview').classList.remove('hidden');}
+}
+async function uploadProductImage(file){
+  if(!file)return $('pImageUrl').value||null;
+  if(file.size>5*1024*1024)throw new Error('ছবির সাইজ ৫ MB-এর বেশি। ছোট ছবি নির্বাচন করুন।');
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw new Error('শুধু JPG, PNG অথবা WEBP ছবি আপলোড করা যাবে।');
+  const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';
+  const path=`products/${Date.now()}-${crypto.randomUUID()}.${ext}`;
+  const {error}=await db.storage.from(BUCKET).upload(path,file,{contentType:file.type,upsert:false});
+  if(error)throw error;
+  const {data}=db.storage.from(BUCKET).getPublicUrl(path);
+  return data.publicUrl;
+}
+function previewImage(){
+  const f=$('pImage').files[0];if(!f)return;
+  if(f.size>5*1024*1024){message('productMsg','ছবির সাইজ ৫ MB-এর বেশি।','error');$('pImage').value='';return;}
+  $('imagePreview').src=URL.createObjectURL(f);$('imagePreview').classList.remove('hidden');
+}
+async function saveProduct(e){
+  e.preventDefault();message('productMsg','');
+  const btn=$('saveProductBtn');setBusy(btn,true,'Save হচ্ছে...');
+  try{
+    const id=$('productId').value, name=$('pName').value.trim();
+    if(!categories.some(c=>c.id===$('pCategory').value))throw new Error('আগে একটি ক্যাটাগরি তৈরি/নির্বাচন করুন।');
+    const image_url=await uploadProductImage($('pImage').files[0]);
+    const payload={category_id:$('pCategory').value,name,slug:id?(products.find(p=>p.id===id)?.slug||slugify(name)):slugify(name),
+      sku:$('pSku').value.trim()||null,description:$('pDescription').value.trim()||null,
+      price:Number($('pPrice').value),old_price:$('pOldPrice').value===''?null:Number($('pOldPrice').value),
+      image_url,stock_status:$('pStatus').value,is_active:$('pActive').checked,sort_order:Number($('pSort').value)||0,updated_at:new Date().toISOString()};
+    const result=id?await db.from('products').update(payload).eq('id',id):await db.from('products').insert(payload);
+    if(result.error)throw result.error;
+    message('productMsg',id?'পণ্যের তথ্য আপডেট হয়েছে।':'নতুন পণ্য যোগ হয়েছে।','ok');
+    await loadAll();resetProductForm();switchTab('productsTab');
+  }catch(err){message('productMsg',friendlyError(err),'error');}
+  finally{setBusy(btn,false);}
+}
+async function deleteProduct(id){
+  const p=products.find(x=>x.id===id);if(!p||!confirm(`“${p.name}” পণ্যটি ডিলিট করবেন?`))return;
+  try{const {error}=await db.from('products').delete().eq('id',id);if(error)throw error;await loadAll();}
+  catch(err){alert('পণ্য ডিলিট করা যায়নি: '+friendlyError(err));}
+}
+function resetCategoryForm(open=false){$('categoryForm').reset();$('categoryId').value='';$('cSort').value='0';$('cActive').checked=true;$('categoryFormTitle').textContent='নতুন ক্যাটাগরি যোগ করুন';$('saveCategoryBtn').textContent='ক্যাটাগরি Save করুন';message('categoryMsg','');if(open)switchTab('categoryFormTab');}
+function editCategory(id){
+  const c=categories.find(x=>x.id===id);if(!c)return;resetCategoryForm(true);
+  $('categoryFormTitle').textContent='ক্যাটাগরি পরিবর্তন করুন';$('saveCategoryBtn').textContent='পরিবর্তন Save করুন';
+  $('categoryId').value=c.id;$('cName').value=c.name||'';$('cDescription').value=c.description||'';$('cImage').value=c.image_url||'';$('cSort').value=c.sort_order??0;$('cActive').checked=!!c.is_active;
+}
+async function saveCategory(e){
+  e.preventDefault();message('categoryMsg','');const btn=$('saveCategoryBtn');setBusy(btn,true,'Save হচ্ছে...');
+  try{
+    const id=$('categoryId').value,name=$('cName').value.trim();
+    const payload={name,slug:id?(categories.find(c=>c.id===id)?.slug||slugify(name)):slugify(name),description:$('cDescription').value.trim()||null,image_url:$('cImage').value.trim()||null,sort_order:Number($('cSort').value)||0,is_active:$('cActive').checked};
+    const result=id?await db.from('categories').update(payload).eq('id',id):await db.from('categories').insert(payload);
+    if(result.error)throw result.error;
+    await loadAll();resetCategoryForm();switchTab('categoriesTab');
+  }catch(err){message('categoryMsg',friendlyError(err),'error');}
+  finally{setBusy(btn,false);}
+}
+async function deleteCategory(id){
+  const c=categories.find(x=>x.id===id);if(!c||!confirm(`“${c.name}” ক্যাটাগরিটি ডিলিট করবেন? এই ক্যাটাগরির পণ্য থাকলে ডিলিট ব্যর্থ হতে পারে।`))return;
+  try{const {error}=await db.from('categories').delete().eq('id',id);if(error)throw error;await loadAll();}
+  catch(err){alert('ক্যাটাগরি ডিলিট করা যায়নি। আগে এই ক্যাটাগরির পণ্য অন্য ক্যাটাগরিতে সরান বা ডিলিট করুন।\n\n'+friendlyError(err));}
+}
+function friendlyError(err){
+  const m=err?.message||String(err||'অজানা সমস্যা');
+  if(/Invalid login credentials/i.test(m))return 'Email অথবা Password সঠিক নয়। আবার পরীক্ষা করুন।';
+  if(/Failed to fetch|NetworkError/i.test(m))return 'ইন্টারনেট বা Supabase সংযোগে সমস্যা। পেজ Reload করে চেষ্টা করুন।';
+  if(/row-level security|permission denied/i.test(m))return 'Supabase permission/RLS বাধা দিচ্ছে। Admin permission ও RLS policy পরীক্ষা করতে হবে।';
+  if(/duplicate key/i.test(m))return 'একই SKU/Slug আগে থেকেই আছে। অন্য SKU দিয়ে চেষ্টা করুন।';
+  return m;
+}
+window.addEventListener('DOMContentLoaded',init);
+})();
+</script>
+</body>
+</html>
